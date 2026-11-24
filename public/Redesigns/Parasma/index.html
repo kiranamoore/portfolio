@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Parasma | Biological Compute with Living Neurons</title>
+    <meta
+      name="description"
+      content="Parasma trains living brain cells for compute. Algorithms and infrastructure that turn neurons into programmable, energy-efficient compute."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Lexend+Zetta:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css?v=11" />
+  </head>
+  <body>
+    <main>
+      <section class="hero" aria-label="Parasma overview">
+        <img class="hero-media" src="assets/hero.webp?v=1" alt="" />
+        <div class="hero-top" aria-hidden="true"></div>
+        <div class="hero-fade" aria-hidden="true"></div>
+
+        <header class="site-header">
+          <a class="brand" href="index.html" aria-label="Parasma home">
+            <img src="assets/logo.png" alt="Parasma" />
+          </a>
+          <nav class="nav" aria-label="Main navigation">
+            <a href="research.html">Research</a>
+            <a href="news.html">News</a>
+            <a href="about.html">About</a>
+          </nav>
+        </header>
+
+        <h1 class="hero-title">
+          <span class="phrase" data-text="we train">we train</span><span class="phrase accent" data-text="brain cells">brain cells</span><span class="phrase" data-text="for compute.">for compute.</span>
+        </h1>
+
+        <div class="featured">
+          <p class="featured-label">Featured in</p>
+          <div class="marquee">
+            <div class="marquee-track">
+              <ul class="press-list">
+                <li>
+                  <a href="https://www.scientificamerican.com/article/how-human-neurons-on-a-chip-learned-to-play-doom/" target="_blank" rel="noopener noreferrer" aria-label="Scientific American">
+                    <span class="mark-sa"><span>Scientific</span><span>American</span></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.newscientist.com/article/2517389-human-brain-cells-on-a-chip-learned-to-play-doom-in-a-week/" target="_blank" rel="noopener noreferrer" aria-label="New Scientist">
+                    <span class="mark-ns">NewScientist</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.vice.com/en/article/scientists-taught-a-clump-of-human-brain-cells-to-play-doom/" target="_blank" rel="noopener noreferrer" aria-label="Vice">
+                    <span class="mark-vice">VICE</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.youtube.com/watch?v=k5UdyCCmunU" target="_blank" rel="noopener noreferrer" aria-label="LBC">
+                    <span class="mark-lbc"><span>L</span><span>B</span><span>C</span></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.economist.com/science-and-technology/2026/03/30/why-a-startup-is-teaching-human-brain-cells-to-play-doom" target="_blank" rel="noopener noreferrer" aria-label="The Economist">
+                    <span class="mark-eco"><small>The</small><strong>Economist</strong></span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.smithsonianmag.com/smart-news/a-clump-of-human-brain-cells-on-a-computer-chip-learned-to-play-the-nostalgic-video-game-doom-180988447/" target="_blank" rel="noopener noreferrer" aria-label="Smithsonian">
+                    <span class="mark-smith">
+                      <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="9" cy="9" r="2.2"/></svg>
+                      Smithsonian
+                    </span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.theguardian.com/games/2026/mar/16/petri-dish-brain-cells-playing-doom-cortical-labs" target="_blank" rel="noopener noreferrer" aria-label="The Guardian">
+                    <span class="mark-guard"><small>The</small>Guardian</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.thetimes.com/uk/science/article/lab-grown-brain-adhd-science-672n5xk0f" target="_blank" rel="noopener noreferrer" aria-label="The Times">
+                    <span class="mark-times"><small>The</small>Times</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://www.nature.com/articles/d41586-026-00845-w" target="_blank" rel="noopener noreferrer" aria-label="Nature">
+                    <span class="mark-nature">nature</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="usecases" aria-label="Use cases">
+        <article class="usecase">
+          <div>
+            <h2>Token Prediction</h2>
+            <p>
+              A sentence is converted into stimulation. The neurons carry that context and we directly decode their responses into tokens. No GPU needed.
+            </p>
+            <a class="btn" href="news/human-brain-cells-do-next-token-prediction.html">Learn more</a>
+          </div>
+          <div class="token-viz" aria-label="Next-token prediction demonstration">
+            <p class="token-live" id="token-live" aria-live="polite"></p>
+            <div class="token-stage" id="token-stage"></div>
+          </div>
+        </article>
+
+        <article class="usecase">
+          <div>
+            <h2>Reinforcement Learning</h2>
+            <p>
+              Each frame becomes a new stimulation pattern. The neurons select an action, we measure the result, and provide feedback inside a changing environment.
+            </p>
+            <a class="btn" href="brain-cells-playing-doom.html">Learn more</a>
+          </div>
+          <div class="doom-visual">
+            <video
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              src="assets/doom.mp4"
+              aria-label="Brain cells playing Doom"
+            ></video>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Parasma © 2026</p>
+      <nav class="footer-nav" aria-label="Sitemap">
+        <a href="mailto:careers@parasma.com">Careers</a>
+        <a href="mailto:investors@parasma.com">Investors</a>
+        <a href="mailto:press@parasma.com">Press</a>
+      </nav>
+      <div class="social">
+        <a href="https://www.linkedin.com/company/parasma/" aria-label="Parasma on LinkedIn" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.7 3.3A2.2 2.2 0 1 0 4.7 7.7 2.2 2.2 0 0 0 4.7 3.3zM3 9h3.4v12H3zM9.2 9h3.3v1.6h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.2 2.3 4.2 5.3V21H16.7v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9.2z"/></svg>
+        </a>
+        <a href="https://x.com/ParasmaAI" aria-label="Parasma on X" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 10.3 21.4 3h-1.6l-5.8 6.4L9.2 3H3.4l7 10L3.4 21h1.6l6.2-6.8L14.8 21h5.8l-7.3-10.7zm-2.2 2.4-.7-1L5.6 4.2h2.4l4.5 6.3.7 1 6 8.3h-2.4l-4.8-6.8z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@ParasmaAI" aria-label="Parasma on YouTube" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C19.2 5.4 12 5.4 12 5.4s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5v-6.6l6.2 3.3-6.2 3.3z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@parasma.com" aria-label="Parasma on TikTok" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 3c.4 2.4 1.8 4.1 4.1 4.5v2.4c-1.4 0-2.7-.4-4-1.2v6.6c0 3.4-2.6 6.1-6.2 6.1S2 18.7 2 15.3c0-3.3 2.5-6 5.8-6.1v2.6c-1.6.2-2.8 1.6-2.8 3.5 0 2 1.5 3.5 3.4 3.5s3.3-1.5 3.3-3.6V3h2.5z"/></svg>
+        </a>
+      </div>
+    </footer>
+    <script src="js/main.js?v=26"></script>
+  </body>
+</html>

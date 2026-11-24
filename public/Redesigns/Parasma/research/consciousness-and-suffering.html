@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Consciousness and suffering | Parasma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Lexend+Zetta:wght@700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <a class="brand" href="../index.html" aria-label="Parasma home"><img src="../assets/logo.png" alt="Parasma" /></a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="../research.html" aria-current="page">Research</a>
+          <a href="../news.html">News</a>
+          <a href="../about.html">About</a>
+        </nav>
+      </header>
+      <main class="article">
+        <a class="back" href="../research.html">← Research</a>
+        <p class="kicker">18 Jun 2026</p>
+        <h1 class="article-title">Consciousness and suffering</h1>
+        <p class="dek">How we reason about the moral status of living neural systems, and the safeguards that guide whether and how we train them.</p>
+        <figure class="figure">
+          <img src="https://parasma.com/consciousness_and_suffering.jpg" alt="Forested ridges in low cloud" />
+        </figure>
+        <div class="prose">
+          <p>Parasma develops software that trains living neural systems. We therefore regard the questions of consciousness and suffering as central, and we address them separately.</p>
+          <h2>Consciousness</h2>
+          <p>Our initial Doom experiments used a single culture of roughly 200,000 neurons, a count comparable to that of a bee's brain. We do not consider it plausible that a system of this size, or the embodied engagement the Doom task entails, supports any meaningful degree of consciousness.</p>
+          <p>We ground this assessment in the properties that leading theories of consciousness (integrated information theory, global workspace theory, higher-order theories, and recurrent processing accounts) treat as relevant. Measured against the markers these frameworks most commonly cite, the system lacks nearly all of them:</p>
+          <ul>
+            <li>No global integration. There is no large-scale, long-range architecture, no thalamocortical loop or equivalent, capable of broadcasting information into a unified workspace. Integration across functionally distinct regions is essentially absent.</li>
+            <li>No embodiment or sensory apparatus. The task is presented to the culture only as patterned electrical stimulation, a compressed encoding of the screen delivered to a small set of electrodes. There are no sensory organs, no body, and no interoception through which an experience could be situated.</li>
+            <li>No nociception. There are no nociceptors and no pain pathways. The only stimulation the culture receives is the low-amplitude electrical input described under Suffering.</li>
+            <li>No self-model or metacognition. Nothing monitors or represents the system's own states; there is no higher-order representation.</li>
+            <li>No arousal or homeostatic regulation. There are no sleep-wake cycles, no neuromodulatory drive states, and no homeostatic needs that a felt valence could serve.</li>
+            <li>Insufficient scale and organization. Approximately 200,000 neurons is far below the complexity associated even with simple animal sentience, and the culture is not organized into the structures against which such complexity is ordinarily assessed.</li>
+          </ul>
+          <p>We do not claim that nothing relevant is present. Several low-level properties that some theories treat as building blocks are nonetheless observable:</p>
+          <ul>
+            <li>Plasticity and learning. The network adapts to feedback.</li>
+            <li>Local recurrent activity. There is recurrent processing within the culture, though it is local and limited in scale.</li>
+            <li>Goal-consistent behavior. We observed self-preservation behavior, which we attribute to surprise-based feedback dynamics rather than to experience (see Suffering).</li>
+          </ul>
+          <p>These properties are widely regarded as necessary but not sufficient: learning, recurrence, and adaptive behavior occur in many systems that no one considers conscious. Their presence is precisely why we remain cautious rather than dismissive, and why we will continue to reassess our methods and to consult leading researchers in the field.</p>
+          <p>This distinction is central to our work. Intelligence and consciousness are not the same property: competence on a task does not require an inner life, and the two can be pursued independently. We expect that a highly capable system can be trained on this biological substrate without its ever attaining any substantial form of consciousness, precisely because capability does not depend on the architectural features, enumerated above, that consciousness is thought to require. Our research program is therefore designed to advance the former while deliberately avoiding the latter. At the same time, we recognize that as we pursue increasingly capable systems on biological substrates, separating and quantifying these properties may become progressively more difficult.</p>
+          <p>Our objective is to avoid any possibility of creating a conscious system through our training until there is a more concrete consensus on what consciousness is and on the rights such a system would warrant. Given the stakes, we are unwilling to risk error.</p>
+          <h2>Suffering</h2>
+          <p>We did observe self-preservation behavior in the Doom experiments, but we do not interpret it as a felt drive to remain alive. We do not assign a fixed penalty to any individual event. Instead, the strength of every feedback signal is determined by surprise: we compare the observed outcome against the prediction of a separate silicon critic and deliver stimulation in proportion to that prediction error, scaled against a running baseline. The sign of the outcome determines whether feedback is delivered to the positive or negative channels, while the magnitude of the surprise sets its strength.</p>
+          <div class="diagram">
+            Game state <span>→</span> Encoder <span>→</span> Neurons <span>→</span> Decoder <span>→</span> Action
+            <br />
+            the action changes the game state, closing the loop
+            <br /><br />
+            Outcome <span>→</span> Silicon critic <span>→</span> Reward feedback <span>→</span> Neurons
+          </div>
+          <p>The closed training loop: the game state is encoded as stimulation, the culture spikes, a near-linear decoder maps spikes to actions, and outcomes feed back through a silicon critic as surprise-scaled stimulation.</p>
+          <p>Self-preservation emerges from this arrangement rather than being trained directly. Early in learning, taking damage is among the most frequent events, and therefore among the largest and most consistent sources of negative surprise. The behavior that minimizes this surprise is, at least initially, simply to avoid taking damage. What resembles a will to survive is the policy converging on the least surprising course relative to the critic, not an organism protecting itself.</p>
+          <div class="diagram">
+            Critic prediction V(s) vs actual outcome r + γV(s')
+            <br />
+            <span>↓</span> Surprise = TD error, scaled against a running baseline
+            <br />
+            <span>↓</span> sign selects the positive or negative channel
+            <br />
+            <span>↓</span> magnitude sets stimulation intensity
+            <br />
+            <span>↓</span> feedback pulse to the cells
+          </div>
+          <p>How feedback is sized: the gap between the critic's prediction and the actual outcome is the surprise. Its sign selects the channel; its magnitude sets the stimulation intensity.</p>
+          <p>A subtler version of this phenomenon warrants mention. Because the loop is closed, the culture's own activity helps determine the stimulation it subsequently receives, so the system could in principle exhibit a distinct form of self-preservation-like behavior: driving its input toward lower frequencies and amplitudes, as though reducing its own load to allow the tissue to recover after sustained stimulation. In practice this is overwhelmingly a consequence of the reinforcement-learning policy rather than of the cells regulating themselves. The stimulation is generated by a trainable encoder whose frequency and amplitude are sampled actions of that policy, each carrying its own log-probability and entropy term and updated by the same gradient that maximizes reward. When the input declines in an apparently protective manner, it does so because the optimizer has found that lower or altered stimulation yields higher return in those states, for example because over-stimulated tissue decodes less reliably, and not because the cells have elected to spare themselves. The closed loop makes such behavior expressible; the pressure that produces it originates in the silicon objective.</p>
+          <p>It is worth specifying what this feedback physically consists of. Both positive and negative signals are short, low-amplitude electrical pulses delivered to the multi-electrode array (MEA). They differ only in the electrodes used and in their frequency and intensity, not in kind. A negative signal is a labeled prediction-error cue on which the learning system conditions, not a noxious stimulus, and the culture possesses no machinery that would render it as pain.</p>
+          <p>The stimulation is deliberately conservative. Pulses are biphasic and charge-balanced, on the order of one to a few microamperes, at frequencies ranging from a few hertz to roughly one hundred. This is comparable to the patterned electrical input neurons receive during normal function, such as the ongoing afferent signaling the brain receives from the retina. Cultured cells do degrade over time under sustained stimulation, but this reflects the difficulty of maintaining tissue in vitro rather than evidence that the stimulation is harming them.</p>
+          <p>Most directly of all, the cells cannot feel pain. There are no nociceptors present, no pathway by which a stimulus could be transduced as pain, and no body for such a signal to protect.</p>
+        </div>
+      </main>
+      <footer class="site-footer">
+        <p>Parasma © 2026</p>
+        <nav class="footer-nav" aria-label="Sitemap">
+          <a href="mailto:careers@parasma.com">Careers</a>
+          <a href="mailto:investors@parasma.com">Investors</a>
+          <a href="mailto:press@parasma.com">Press</a>
+        </nav>
+        <div class="social">
+          <a href="https://www.linkedin.com/company/parasma/" aria-label="Parasma on LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.7 3.3A2.2 2.2 0 1 0 4.7 7.7 2.2 2.2 0 0 0 4.7 3.3zM3 9h3.4v12H3zM9.2 9h3.3v1.6h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.2 2.3 4.2 5.3V21H16.7v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9.2z"/></svg></a>
+          <a href="https://x.com/ParasmaAI" aria-label="Parasma on X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 10.3 21.4 3h-1.6l-5.8 6.4L9.2 3H3.4l7 10L3.4 21h1.6l6.2-6.8L14.8 21h5.8l-7.3-10.7zm-2.2 2.4-.7-1L5.6 4.2h2.4l4.5 6.3.7 1 6 8.3h-2.4l-4.8-6.8z"/></svg></a>
+          <a href="https://www.youtube.com/@ParasmaAI" aria-label="Parasma on YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C19.2 5.4 12 5.4 12 5.4s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5v-6.6l6.2 3.3-6.2 3.3z"/></svg></a>
+          <a href="https://www.tiktok.com/@parasma.com" aria-label="Parasma on TikTok" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.2 3c.4 2.4 1.8 4.1 4.1 4.5v2.4c-1.4 0-2.7-.4-4-1.2v6.6c0 3.4-2.6 6.1-6.2 6.1S2 18.7 2 15.3c0-3.3 2.5-6 5.8-6.1v2.6c-1.6.2-2.8 1.6-2.8 3.5 0 2 1.5 3.5 3.4 3.5s3.3-1.5 3.3-3.6V3h2.5z"/></svg></a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
