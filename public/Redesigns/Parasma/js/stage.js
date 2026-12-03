@@ -85,6 +85,17 @@
     });
   };
 
+  let decodeGate = Promise.resolve();
+
+  const decodeFrame = (index) => {
+    const run = decodeGate.then(() => decoder.decode({ frameIndex: index }).then(takeFrame));
+    decodeGate = run.then(
+      () => {},
+      () => {}
+    );
+    return run;
+  };
+
   const playRange = (from, to, onFrame) =>
     new Promise((resolve) => {
       let stopped = false;
@@ -94,8 +105,6 @@
       const total = Math.max(1, to - from + 1);
       let index = from;
       let shown = 0;
-      let started = 0;
-      let pending = decoder.decode({ frameIndex: index }).then(takeFrame);
       const showNext = (bitmap) => {
         if (stopped) {
           bitmap.close();
@@ -104,19 +113,23 @@
         }
         paint(bitmap);
         bitmap.close();
-        if (!started) started = performance.now();
         shown += 1;
         if (onFrame) onFrame(shown, total);
-        index += 1;
         if (shown >= total) {
           resolve(true);
           return;
         }
-        pending = decoder.decode({ frameIndex: index }).then(takeFrame);
-        const wait = Math.max(0, shown * 33.15 - (performance.now() - started));
-        window.setTimeout(() => pending.then(showNext, () => resolve(false)), wait);
+        index += 1;
+        const next = decodeFrame(index);
+        window.setTimeout(() => {
+          if (stopped) {
+            resolve(false);
+            return;
+          }
+          next.then(showNext, () => resolve(false));
+        }, 33);
       };
-      pending.then(showNext, () => resolve(false));
+      decodeFrame(index).then(showNext, () => resolve(false));
     });
 
   const leave = (href) => {
@@ -168,14 +181,14 @@
 
   fetch(clip)
     .then((response) => {
-      if (!response.ok || !response.body) throw new Error("clip");
-      decoder = new ImageDecoder({ data: response.body, type: "image/webp" });
-      return decoder;
+      if (!response.ok) throw new Error("clip");
+      return response.arrayBuffer();
     })
-    .then(async () => {
+    .then(async (buffer) => {
+      decoder = new ImageDecoder({ data: buffer, type: "image/webp" });
       const ready = decoder.tracks.ready.then(() => {
         const count = decoder.tracks.selectedTrack.frameCount;
-        if (!count) return;
+        if (!count || frameTotal) return;
         frameCount = count;
         midpoint = Math.round((count - 1) / 2);
       });
