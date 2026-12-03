@@ -74,6 +74,14 @@ const redesigns = [
     description: "Rebuilding Waze's homepage as the app's own map interface, with live traffic and a working drive later planner, built in code in 3 days",
     tags: ["Web Design", "Interaction Design", "HTML/CSS/JS"],
   },
+  {
+    title: "Biology in Binary",
+    company: "Parasma",
+    slug: "parasma",
+    thumbnail: "/Redesigns/Parasma/Parasma_Hero_Afrer.mov",
+    description: "Rebuilding a biological compute startup's homepage, research, and news pages in one binary drawn visual system, built in code in 5 days",
+    tags: ["Web Design", "Brand Identity", "HTML/CSS/JS"],
+  },
 ];
 
 export default function WebsiteRedesignsPage() {
@@ -142,7 +150,7 @@ export default function WebsiteRedesignsPage() {
             </p>
 
             <p className="text-[16px] md:text-[17px] text-[#3A3A3C] leading-relaxed">
-              The nine redesigns below are the featured highlights of the set of 25.
+              The ten redesigns below are the featured highlights of the set of 25.
             </p>
           </div>
         </div>
