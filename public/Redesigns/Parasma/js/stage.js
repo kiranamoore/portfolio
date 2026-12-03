@@ -8,23 +8,61 @@
   if (!clip || !canvas || !ui) return;
 
   const words = [...document.querySelectorAll(".stage-word")];
+  const glyphStamp = (ch) => {
+    const size = 72;
+    const stamp = document.createElement("canvas");
+    stamp.width = size;
+    stamp.height = size;
+    const stampCtx = stamp.getContext("2d");
+    stampCtx.fillStyle = "#7eddd2";
+    stampCtx.font = "64px 'Fira Code', ui-monospace, monospace";
+    stampCtx.textAlign = "center";
+    stampCtx.textBaseline = "middle";
+    stampCtx.fillText(ch, size / 2, size / 2 + 2);
+    const pixels = stampCtx.getImageData(0, 0, size, size).data;
+    let minX = size;
+    let minY = size;
+    let maxX = 0;
+    let maxY = 0;
+    for (let y = 0; y < size; y += 1) {
+      for (let x = 0; x < size; x += 1) {
+        if (pixels[(y * size + x) * 4 + 3] > 16) {
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    const cropW = Math.max(1, maxX - minX + 1);
+    const cropH = Math.max(1, maxY - minY + 1);
+    const cropped = document.createElement("canvas");
+    cropped.width = cropW;
+    cropped.height = cropH;
+    cropped.getContext("2d").drawImage(stamp, minX, minY, cropW, cropH, 0, 0, cropW, cropH);
+    return cropped;
+  };
+  let zeroStamp = null;
+  let oneStamp = null;
+  const ensureStamps = () => {
+    if (zeroStamp && oneStamp) return;
+    zeroStamp = glyphStamp("0");
+    oneStamp = glyphStamp("1");
+  };
   const digitField = (width, height) => {
+    ensureStamps();
     const field = document.createElement("canvas");
     field.width = Math.max(2, width);
     field.height = Math.max(2, height);
     const fieldCtx = field.getContext("2d");
     fieldCtx.fillStyle = "#031816";
     fieldCtx.fillRect(0, 0, field.width, field.height);
-    fieldCtx.fillStyle = "#6dccc3";
-    fieldCtx.font = "13px 'Fira Code', ui-monospace, monospace";
-    fieldCtx.textAlign = "center";
-    fieldCtx.textBaseline = "middle";
-    const cell = 15;
+    const cell = 18;
     const cols = Math.ceil(field.width / cell) + 1;
     const rows = Math.ceil(field.height / cell) + 1;
     for (let y = 0; y < rows; y += 1) {
       for (let x = 0; x < cols; x += 1) {
-        fieldCtx.fillText((x + y) % 2 ? "1" : "0", x * cell + cell / 2, y * cell + cell / 2 + 0.5);
+        fieldCtx.drawImage((x + y) % 2 ? oneStamp : zeroStamp, x * cell, y * cell, cell + 1, cell + 1);
       }
     }
     return field.toDataURL();
@@ -76,7 +114,13 @@
     });
   };
   paintWords();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintWords);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      zeroStamp = null;
+      oneStamp = null;
+      paintWords();
+    });
+  }
   window.addEventListener("resize", paintWords);
 
   const ctx = canvas.getContext("2d");
