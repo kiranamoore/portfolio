@@ -43,9 +43,13 @@ function BeforeAfterCompare() {
         onPointerUp={tapSide("after")}
         aria-pressed={front === "after"}
       >
-        <img
-          src="/Redesigns/LGCRC/LGCRC_Thumb.jpg"
-          alt="After: the redesigned homepage opening, the West Main storefront drawn in simple shapes"
+        <video
+          src="/Redesigns/LGCRC/LGRC_After.mov"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-label="After: the redesigned homepage opening, the West Main storefront drawn in simple shapes"
         />
         <span className="ba-label">After</span>
       </button>

@@ -62,7 +62,7 @@ const redesigns = [
     title: "From Bean to Cup",
     company: "Los Gatos Coffee Roasting Co.",
     slug: "lgcrc",
-    thumbnail: "/Redesigns/LGCRC/LGCRC_Thumb.jpg",
+    thumbnail: "/Redesigns/LGCRC/LGRC_After.mov",
     description: "Rebuilding a coffee roaster's homepage as a scroll through the shop, watching one shot get roasted, ground, and pulled, built in code in 2 days",
     tags: ["Web Design", "Interaction Design", "HTML/CSS/JS"],
   },
