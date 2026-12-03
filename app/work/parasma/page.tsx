@@ -307,7 +307,7 @@ export default function ParasmaPage() {
               <BeforeAfterCompare
             beforeSrc="/Redesigns/Parasma/Parasma_Before.mov"
             beforeKind="video"
-            afterSrc="/Redesigns/Parasma/Parasma_Hero_Afrer.mov"
+            afterSrc="/Redesigns/Parasma/Parasma_Homepage%20(1).mov"
             afterKind="video"
             beforeAlt="Before: the current Parasma homepage, plain visuals beside the copy"
             afterAlt="After: the redesigned Parasma homepage, living cells drawn from binary code"
