@@ -94,7 +94,7 @@
       const total = Math.max(1, to - from + 1);
       let index = from;
       let shown = 0;
-      const started = performance.now();
+      let started = 0;
       let pending = decoder.decode({ frameIndex: index }).then(takeFrame);
       const showNext = (bitmap) => {
         if (stopped) {
@@ -104,6 +104,7 @@
         }
         paint(bitmap);
         bitmap.close();
+        if (!started) started = performance.now();
         shown += 1;
         if (onFrame) onFrame(shown, total);
         index += 1;
@@ -160,20 +161,33 @@
     return;
   }
 
+  const frameTotal = Number(page.dataset.frames) || 0;
+  const startFrame = Number(page.dataset.start) || 0;
+  frameCount = frameTotal;
+  midpoint = frameTotal ? Math.round((frameTotal - 1) / 2) : 0;
+
   fetch(clip)
-    .then((response) => response.arrayBuffer())
-    .then(async (buffer) => {
-      decoder = new ImageDecoder({ data: buffer, type: "image/webp" });
-      await decoder.tracks.ready;
-      frameCount = decoder.tracks.selectedTrack.frameCount;
-      midpoint = Math.round((frameCount - 1) / 2);
+    .then((response) => {
+      if (!response.ok || !response.body) throw new Error("clip");
+      decoder = new ImageDecoder({ data: response.body, type: "image/webp" });
+      return decoder;
+    })
+    .then(async () => {
+      const ready = decoder.tracks.ready.then(() => {
+        const count = decoder.tracks.selectedTrack.frameCount;
+        if (!count) return;
+        frameCount = count;
+        midpoint = Math.round((count - 1) / 2);
+      });
+      if (!frameTotal) await ready;
       if (leaving) return;
       if (poster) poster.hidden = true;
       if (reduce) {
+        if (!frameTotal) await ready;
         await showStill();
         return;
       }
-      const finished = await playRange(0, midpoint);
+      const finished = await playRange(Math.min(startFrame, midpoint), midpoint);
       if (!finished || leaving) return;
     })
     .catch(() => {
