@@ -150,7 +150,7 @@ export default function WazePage() {
       </Link>
 
       <Link
-        href="/work/instagram"
+        href="/work/parasma"
         className="fixed right-4 lg:right-8 top-1/2 -translate-y-1/2 z-20 hidden lg:flex flex-col items-center justify-center gap-2 group"
       >
         <span className="text-[11px] text-[#86868B] uppercase tracking-widest text-center group-hover:text-[#667eea] transition-colors">
@@ -222,17 +222,25 @@ export default function WazePage() {
               <p className="text-[18px] text-[#667eea] font-semibold">Waze · Web Design · Interaction Design</p>
               <p className="text-center text-[16px] text-[#1D1D1F] py-4 px-4 md:px-8">Waze's homepage describes the app. This one opens like it.</p>
 
-              {/* Hero Visual */}
-              <div className="rounded-2xl overflow-hidden">
-                <video src="/Redesigns/Waze/Waze_After.mov" autoPlay muted loop playsInline className="w-full" aria-label="The redesigned Waze homepage: the map interface itself, with cars and traffic moving through it" />
-              </div>
-              <a
-                href="/Redesigns/Waze/"
-                className="inline-block text-[18px] font-semibold text-[#0071E3] hover:underline"
-                style={{ marginTop: "20px", marginBottom: "48px" }}
+              {/* Hero Visual: the live redesign, embedded and interactive */}
+              <div
+                className="rounded-2xl overflow-hidden border border-[#E5E5E5] bg-white"
+                style={{ width: "min(1240px, 94vw)", marginLeft: "50%", transform: "translateX(-50%)" }}
               >
-                View the redesign
-              </a>
+                <iframe
+                  src="/Redesigns/Waze/"
+                  title="Live redesign: the Waze homepage, embedded from the redesign site"
+                  className="w-full block"
+                  style={{ height: "clamp(520px, 78vh, 760px)", border: "0" }}
+                  loading="lazy"
+                />
+              </div>
+              <p
+                className="text-[14px] text-[#86868B]"
+                style={{ marginTop: "14px", marginBottom: "48px" }}
+              >
+                Live and interactive: the redesigned homepage, running right here on this page.
+              </p>
             </div>
 
             {/* --- Three equal cards row --- */}
@@ -377,20 +385,20 @@ export default function WazePage() {
           position: relative;
           height: 0;
           margin-bottom: 16px;
-          padding-bottom: calc(var(--rest) * 720 / 1280 * 100%);
+          padding-bottom: calc(var(--rest) * 1552 / 2816 * 100%);
           transition: padding-bottom 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .ba-stage.is-before,
         .ba-stage.is-after {
-          padding-bottom: calc(var(--cover) * 720 / 1280 * 100% + 18px);
+          padding-bottom: calc(var(--cover) * 1552 / 2816 * 100% + 18px);
         }
 
         .ba-card {
           position: absolute;
           top: 0;
           width: calc(var(--rest) * 100%);
-          aspect-ratio: 1280 / 720;
+          aspect-ratio: 2816 / 1552;
           margin: 0;
           padding: 0;
           border: 0;
