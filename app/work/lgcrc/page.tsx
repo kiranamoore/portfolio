@@ -31,7 +31,7 @@ function BeforeAfterCompare() {
         aria-pressed={front === "before"}
       >
         <img
-          src="/Redesigns/LGCRC/LGCRC_Before.png"
+          src="/Redesigns/LGCRC/LGCRC%20Before%20screenshot.png"
           alt="Before: the current LGCRC homepage, a dense catalog of coffees, hours, and ordering text"
         />
         <span className="ba-label">Before</span>
