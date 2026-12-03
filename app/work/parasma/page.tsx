@@ -275,7 +275,7 @@ export default function ParasmaPage() {
               {/* Card 3: Timeline */}
               <div className="bg-white rounded-xl p-6 border border-[#F0EDE9] shadow-sm">
                 <p className="text-[14px] font-bold text-[#667eea] mb-3" style={{ fontFamily: 'var(--font-inter)' }}>TIMELINE</p>
-                <p className="text-[15px] text-[#1D1D1F]">5 days</p>
+                <p className="text-[15px] text-[#1D1D1F]">1 semester</p>
               </div>
             </div>
 
