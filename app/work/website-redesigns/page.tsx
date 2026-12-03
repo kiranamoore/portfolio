@@ -66,6 +66,14 @@ const redesigns = [
     description: "Rebuilding a coffee roaster's homepage as a scroll through the shop, watching one shot get roasted, ground, and pulled, built in code in 2 days",
     tags: ["Web Design", "Interaction Design", "HTML/CSS/JS"],
   },
+  {
+    title: "The Map Is the Homepage",
+    company: "Waze",
+    slug: "waze",
+    thumbnail: "/Redesigns/Waze/Waze_After.mov",
+    description: "Rebuilding Waze's homepage as the app's own map interface, with live traffic and a working drive later planner, built in code in 3 days",
+    tags: ["Web Design", "Interaction Design", "HTML/CSS/JS"],
+  },
 ];
 
 export default function WebsiteRedesignsPage() {
@@ -134,7 +142,7 @@ export default function WebsiteRedesignsPage() {
             </p>
 
             <p className="text-[16px] md:text-[17px] text-[#3A3A3C] leading-relaxed">
-              The eight redesigns below are the featured highlights of the set of 25.
+              The nine redesigns below are the featured highlights of the set of 25.
             </p>
           </div>
         </div>
