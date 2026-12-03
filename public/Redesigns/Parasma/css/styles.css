@@ -1081,30 +1081,33 @@ button:focus-visible {
 
 .stage-word {
   position: absolute;
-  left: 2vw;
-  right: 2vw;
+  left: 0;
+  right: 0;
   bottom: 0.4vh;
   z-index: 3;
+  box-sizing: border-box;
+  width: 100%;
   margin: 0;
+  padding: 0 24px;
   color: transparent;
   -webkit-text-fill-color: transparent;
   background-color: #3f7e78;
-  background-image: var(--digit-fill);
-  background-size: 960px 240px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   font-family: var(--display);
   font-weight: 700;
-  font-size: 15.2vw;
-  line-height: 0.78;
-  letter-spacing: -0.045em;
+  font-size: 12vw;
+  line-height: 1;
+  letter-spacing: -0.03em;
   text-align: center;
   text-transform: uppercase;
   pointer-events: none;
 }
 
 .stage-research .stage-word {
-  font-size: 10.6vw;
   bottom: 1.2vh;
 }
 
@@ -1160,12 +1163,9 @@ button:focus-visible {
     left: auto;
     right: auto;
     bottom: auto;
+    width: 100%;
     margin-top: auto;
-    font-size: 16vw;
-    padding-top: 18px;
-  }
-
-  .stage-research .stage-word {
-    font-size: 9vw;
+    padding: 18px 12px 0;
+    font-size: 12vw;
   }
 }

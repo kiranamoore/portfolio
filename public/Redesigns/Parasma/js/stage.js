@@ -7,22 +7,77 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!clip || !canvas || !ui) return;
 
-  const fill = document.createElement("canvas");
-  fill.width = 960;
-  fill.height = 240;
-  const fillCtx = fill.getContext("2d");
-  fillCtx.fillStyle = "#031614";
-  fillCtx.fillRect(0, 0, fill.width, fill.height);
-  fillCtx.fillStyle = "#5aaea4";
-  fillCtx.font = "10px 'Fira Code', ui-monospace, monospace";
-  const cols = 140;
-  const rows = 22;
-  for (let y = 0; y < rows; y += 1) {
-    let line = "";
-    for (let x = 0; x < cols; x += 1) line += ((x * 13 + y * 29) % 7) > 2 ? "1" : "0";
-    fillCtx.fillText(line, 1, 10 + y * 10);
-  }
-  document.documentElement.style.setProperty("--digit-fill", `url("${fill.toDataURL()}")`);
+  const words = [...document.querySelectorAll(".stage-word")];
+  const digitField = (width, height) => {
+    const field = document.createElement("canvas");
+    field.width = Math.max(2, width);
+    field.height = Math.max(2, height);
+    const fieldCtx = field.getContext("2d");
+    fieldCtx.fillStyle = "#031816";
+    fieldCtx.fillRect(0, 0, field.width, field.height);
+    fieldCtx.fillStyle = "#6dccc3";
+    fieldCtx.font = "13px 'Fira Code', ui-monospace, monospace";
+    fieldCtx.textAlign = "center";
+    fieldCtx.textBaseline = "middle";
+    const cell = 15;
+    const cols = Math.ceil(field.width / cell) + 1;
+    const rows = Math.ceil(field.height / cell) + 1;
+    for (let y = 0; y < rows; y += 1) {
+      for (let x = 0; x < cols; x += 1) {
+        fieldCtx.fillText((x + y) % 2 ? "1" : "0", x * cell + cell / 2, y * cell + cell / 2 + 0.5);
+      }
+    }
+    return field.toDataURL();
+  };
+  const fitWord = (word) => {
+    const ink = () => {
+      const range = document.createRange();
+      range.selectNodeContents(word);
+      return range.getBoundingClientRect();
+    };
+    const margin = 28;
+    const limit = Math.max(160, window.innerWidth - margin * 2);
+    word.style.bottom = "0px";
+    word.style.paddingTop = "0px";
+    word.style.paddingBottom = "0px";
+    let lo = 24;
+    let hi = window.innerWidth * 0.2;
+    let best = lo;
+    for (let i = 0; i < 14; i += 1) {
+      const mid = (lo + hi) / 2;
+      word.style.fontSize = `${mid}px`;
+      const box = ink();
+      if (box.width <= limit && box.left >= margin && box.right <= window.innerWidth - margin) {
+        best = mid;
+        lo = mid;
+      } else {
+        hi = mid;
+      }
+    }
+    word.style.fontSize = `${best}px`;
+    const box = ink();
+    const el = word.getBoundingClientRect();
+    word.style.paddingTop = `${Math.max(0, Math.ceil(el.top - box.top))}px`;
+    word.style.paddingBottom = `${Math.max(0, Math.ceil(box.bottom - el.bottom))}px`;
+    const placed = ink();
+    if (placed.bottom > window.innerHeight - 6) {
+      word.style.bottom = `${Math.ceil(placed.bottom - (window.innerHeight - 6))}px`;
+    }
+  };
+  const paintWords = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    words.forEach((word) => {
+      fitWord(word);
+      const rect = word.getBoundingClientRect();
+      word.style.backgroundImage = `url("${digitField(Math.ceil(rect.width * dpr), Math.ceil(rect.height * dpr))}")`;
+      word.style.backgroundSize = "100% 100%";
+      word.style.backgroundRepeat = "no-repeat";
+      word.style.backgroundPosition = "center";
+    });
+  };
+  paintWords();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(paintWords);
+  window.addEventListener("resize", paintWords);
 
   const ctx = canvas.getContext("2d");
   const paint = (source) => {
