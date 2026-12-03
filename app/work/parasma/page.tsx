@@ -442,20 +442,20 @@ export default function ParasmaPage() {
           position: relative;
           height: 0;
           margin-bottom: 16px;
-          padding-bottom: calc(var(--rest) * 574 / 1080 * 100%);
+          padding-bottom: calc(var(--rest) * 1570 / 2816 * 100%);
           transition: padding-bottom 0.7s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .ba-stage.is-before,
         .ba-stage.is-after {
-          padding-bottom: calc(var(--cover) * 574 / 1080 * 100% + 18px);
+          padding-bottom: calc(var(--cover) * 1570 / 2816 * 100% + 18px);
         }
 
         .ba-card {
           position: absolute;
           top: 0;
           width: calc(var(--rest) * 100%);
-          aspect-ratio: 1080 / 574;
+          aspect-ratio: 2816 / 1570;
           margin: 0;
           padding: 0;
           border: 0;
