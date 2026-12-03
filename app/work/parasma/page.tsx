@@ -234,7 +234,10 @@ export default function ParasmaPage() {
               <p className="text-center text-[16px] text-[#1D1D1F] py-4 px-4 md:px-8">The copy was already right. The visuals were not.</p>
 
               {/* Hero Visual: the live redesign, embedded and interactive */}
-              <div className="rounded-2xl overflow-hidden border border-[#E5E5E5] bg-white">
+              <div
+                className="rounded-2xl overflow-hidden border border-[#E5E5E5] bg-white"
+                style={{ width: "min(1240px, 94vw)", marginLeft: "50%", transform: "translateX(-50%)" }}
+              >
                 <iframe
                   src="/Redesigns/Parasma/"
                   title="Live redesign: the Parasma homepage, embedded from the redesign site"
