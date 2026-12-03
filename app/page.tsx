@@ -26,7 +26,7 @@ const featuredProjects = [
     thumbnail: "/Redesigns/Instagram/Instagram_Thumbnail.mp4",
     thumbnails: [
       "/Redesigns/Instagram/Instagram_Thumbnail.mp4",
-      "/Redesigns/SJ-Quilts/SJ_Quits_Hero.mp4",
+      "/Redesigns/Parasma/Parasma_Hero_Afrer.mov",
       "/Redesigns/Granola/Granola_Hero.mp4",
       "/Redesigns/Gemini/Gemini_Thumb.mov",
     ],

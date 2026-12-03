@@ -3,6 +3,14 @@ import Link from "next/link";
 // Featured redesigns, strongest first. Each card matches the homepage work grid.
 const redesigns = [
   {
+    title: "Biology in Binary",
+    company: "Parasma",
+    slug: "parasma",
+    thumbnail: "/Redesigns/Parasma/Parasma_Hero_Afrer.mov",
+    description: "Rebuilding a biological compute startup's homepage, research, and news pages in one binary drawn visual system, built in code in 5 days",
+    tags: ["Web Design", "Brand Identity", "HTML/CSS/JS"],
+  },
+  {
     title: "Instagram Website Redesign",
     company: "Meta",
     slug: "instagram",
@@ -73,14 +81,6 @@ const redesigns = [
     thumbnail: "/Redesigns/Waze/Waze_After.mov",
     description: "Rebuilding Waze's homepage as the app's own map interface, with live traffic and a working drive later planner, built in code in 3 days",
     tags: ["Web Design", "Interaction Design", "HTML/CSS/JS"],
-  },
-  {
-    title: "Biology in Binary",
-    company: "Parasma",
-    slug: "parasma",
-    thumbnail: "/Redesigns/Parasma/Parasma_Hero_Afrer.mov",
-    description: "Rebuilding a biological compute startup's homepage, research, and news pages in one binary drawn visual system, built in code in 5 days",
-    tags: ["Web Design", "Brand Identity", "HTML/CSS/JS"],
   },
 ];
 
