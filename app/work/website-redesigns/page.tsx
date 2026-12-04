@@ -139,7 +139,7 @@ export default function WebsiteRedesignsPage() {
           {/* Blurb */}
           <div className="text-left max-w-[760px] mx-auto">
             <p className="text-[18px] md:text-[19px] text-[#1D1D1F] leading-relaxed font-medium" style={{ marginBottom: "28px" }}>
-              For my directed research at USC&apos;s Iovine and Young Academy, I redesigned 25 websites in one semester, taking on one focused interaction per site, designed and built in real code.
+              For my directed research at USC&apos;s Iovine and Young Academy, I did 10 websites over 20 days, taking on one focused interaction per site, designed and built in real code.
             </p>
 
             <p className="text-[16px] md:text-[17px] leading-relaxed" style={{ marginBottom: "16px" }}>
@@ -150,7 +150,7 @@ export default function WebsiteRedesignsPage() {
             </p>
 
             <p className="text-[16px] md:text-[17px] text-[#3A3A3C] leading-relaxed">
-              The ten redesigns below are the featured highlights of the set of 25.
+              The ten redesigns below are the full set.
             </p>
           </div>
         </div>
